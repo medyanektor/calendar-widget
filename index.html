@@ -44,6 +44,7 @@
     overflow: hidden;
   }
 
+  /* Нижняя подложка растянута на всю высоту */
   .backdrop-layer {
     position: absolute;
     top: 0;
@@ -62,14 +63,18 @@
     pointer-events: none;
   }
 
+  /* Блоки с информацией растянуты примерно на 30% высоты экрана */
   .content-layer {
     position: relative;
     z-index: 1;
     width: 100%;
-    padding: 8px 8px 12px;
-    display: flex;
-    flex-direction: column;
+    height: 30vh;
+    min-height: 165px;
+    padding: 8px 8px 8px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
     gap: 6px;
+    overflow: hidden;
   }
 
   .top-bar {
@@ -126,15 +131,19 @@
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 7px;
     width: 100%;
-    align-items: start;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .left-col {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     gap: 6px;
     width: 100%;
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .hero-card {
@@ -146,7 +155,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 3px;
-    height: 118px;
+    min-height: 0;
     width: 100%;
     overflow: hidden;
   }
@@ -245,7 +254,7 @@
     padding: 5px 8px;
     display: flex;
     flex-direction: column;
-    gap: 2.5px;
+    gap: 2px;
     width: 100%;
     overflow: hidden;
   }
@@ -275,7 +284,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 5px;
-    padding: 2.5px 6px;
+    padding: 2px 6px;
     border-radius: 5px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -308,11 +317,13 @@
   }
 
   .right-col {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 5px;
     width: 100%;
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .mini-card {
@@ -323,7 +334,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 44px;
+    min-height: 0;
     width: 100%;
     overflow: hidden;
   }
@@ -439,7 +450,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_4x3_right_fix_v1';
+  const CACHE_KEY = 'uksp_schedule_4x3_30vh_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -702,7 +713,7 @@
 
   function loadJsonp(url, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
-      const cb = '__cb4x3right_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const cb = '__cb4x3_30vh_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const sep = url.includes('?') ? '&' : '?';
       const el = document.createElement('script');
       let finished = false;
