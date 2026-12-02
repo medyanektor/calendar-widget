@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<title>Расписание • 4×3</title>
+<title>Расписание</title>
 <style>
   :root {
-    --glass-bg: linear-gradient(135deg, rgba(22, 34, 56, 0.84) 0%, rgba(12, 18, 32, 0.80) 100%);
+    --glass-bg: linear-gradient(145deg, rgba(22, 34, 56, 0.90) 0%, rgba(12, 18, 32, 0.88) 100%);
     --glass-card: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.22);
     --glass-highlight: rgba(255, 255, 255, 0.35);
     --text-main: #f5f7fa;
     --text-sub: rgba(235, 240, 248, 0.74);
     --radius-outer: 20px;
-    --radius-inner: 14px;
+    --radius-inner: 12px;
   }
 
   * {
@@ -36,102 +36,101 @@
     width: 100%;
     height: 100%;
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: center;
-    padding-top: 4px;
     overflow: hidden;
   }
 
-  .widget-4x3 {
-    width: 800px;
-    height: 600px;
-    padding: 16px 18px;
+  /* Растягиваем виджет на всю высоту области, чтобы снизу не было белых полос */
+  .widget-frame {
+    width: 100%;
+    height: 100%;
+    padding: 14px 22px 16px;
     border-radius: var(--radius-outer);
     background: var(--glass-bg);
     backdrop-filter: blur(26px) saturate(170%);
     -webkit-backdrop-filter: blur(26px) saturate(170%);
     border: 1px solid var(--glass-border);
     box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.38),
+      0 14px 32px rgba(0, 0, 0, 0.36),
       inset 0 1px 0 0 var(--glass-highlight);
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 12px;
-    transform-origin: top center;
-    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
   }
 
+  /* Смещаем элементы верхней строки внутрь от скруглённых краёв */
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    padding: 0 4px;
     user-select: none;
+    flex-shrink: 0;
   }
 
   .date-label {
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.4px;
     color: var(--text-sub);
+    white-space: nowrap;
   }
 
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .status-chip {
-    font-size: 11.5px;
+    font-size: 10px;
     color: var(--text-sub);
-    padding: 3px 9px;
-    border-radius: 7px;
+    padding: 2px 7px;
+    border-radius: 6px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
+    white-space: nowrap;
   }
 
   .refresh-btn {
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--text-main);
-    border-radius: 7px;
-    padding: 4px 10px;
-    font-size: 11.5px;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 10px;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .refresh-btn:hover {
     background: rgba(255, 255, 255, 0.22);
   }
 
-  .grid-body {
-    display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    gap: 12px;
+  .content-stack {
+    flex: 1;
     min-height: 0;
-    height: 100%;
-  }
-
-  .left-pane {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 10px;
-    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .hero-card {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-inner);
-    padding: 14px 16px;
+    padding: 10px 13px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 0;
+    gap: 6px;
+    max-height: 36%;
     overflow-y: auto;
+    flex-shrink: 0;
   }
 
   .hero-top {
@@ -144,11 +143,11 @@
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
+    gap: 5px;
+    font-size: 10.5px;
     font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 8px;
+    padding: 2px 8px;
+    border-radius: 7px;
     background: rgba(96, 165, 250, 0.18);
     border: 1px solid rgba(96, 165, 250, 0.35);
     color: #bfdbfe;
@@ -161,34 +160,34 @@
   }
 
   .dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: currentColor;
   }
 
   .hero-emoji {
-    font-size: 30px;
+    font-size: 22px;
     line-height: 1;
   }
 
   .hero-time {
-    font-size: 26px;
+    font-size: 19px;
     font-weight: 700;
     color: #ffffff;
     line-height: 1.15;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
 
   .hero-title {
-    font-size: 17px;
+    font-size: 13.5px;
     font-weight: 600;
     line-height: 1.25;
   }
 
   .hero-teacher {
-    margin-top: 4px;
-    font-size: 13px;
+    margin-top: 2px;
+    font-size: 11.5px;
     color: var(--text-sub);
   }
 
@@ -196,89 +195,45 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 8px;
+    padding-top: 5px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 12px;
+    font-size: 10.5px;
     color: var(--text-sub);
   }
 
   .room-badge {
     background: rgba(255, 255, 255, 0.14);
-    padding: 2px 9px;
+    padding: 1.5px 7px;
     border-radius: 6px;
     color: #fff;
     font-weight: 600;
   }
 
-  .important-box {
-    background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(255, 255, 255, 0.04));
-    border: 1px solid rgba(251, 191, 36, 0.28);
-    border-radius: var(--radius-inner);
-    padding: 10px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 135px;
-    overflow-y: auto;
-  }
-
-  .important-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    color: #fde68a;
-  }
-
-  .important-list {
+  .section-wrap {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 5px;
   }
 
-  .important-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 12px;
-  }
-
-  .important-left {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-  }
-
-  .important-title {
-    font-weight: 600;
-  }
-
-  .allday-tag {
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-sub);
+    padding: 0 2px;
+    user-select: none;
     flex-shrink: 0;
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: rgba(251, 191, 36, 0.18);
-    color: #fde68a;
-    border: 1px solid rgba(251, 191, 36, 0.3);
   }
 
-  .right-pane {
+  .upcoming-list {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    min-height: 0;
-    height: 100%;
+    gap: 6px;
     overflow-y: auto;
     padding-right: 2px;
   }
@@ -287,19 +242,18 @@
     background: var(--glass-card);
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: var(--radius-inner);
-    padding: 10px 14px;
+    padding: 7px 11px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    flex: 1 0 auto;
-    min-height: 82px;
+    gap: 10px;
+    flex-shrink: 0;
   }
 
   .mini-emoji {
-    font-size: 22px;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    font-size: 17px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
@@ -316,30 +270,94 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 11.5px;
+    gap: 6px;
+    font-size: 10px;
     color: var(--text-sub);
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
 
   .mini-title {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.25;
   }
 
   .mini-sub {
-    font-size: 12px;
+    font-size: 10.5px;
     color: var(--text-sub);
     line-height: 1.25;
   }
 
+  .important-box {
+    background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: var(--radius-inner);
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 86px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .important-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #fde68a;
+  }
+
+  .important-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .important-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 11px;
+  }
+
+  .important-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .important-title {
+    font-weight: 600;
+  }
+
+  .allday-tag {
+    flex-shrink: 0;
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(251, 191, 36, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+
   .empty-msg {
-    font-size: 13px;
+    font-size: 11.5px;
     color: var(--text-sub);
     text-align: center;
-    padding: 8px;
-    line-height: 1.4;
+    padding: 6px;
+    line-height: 1.35;
   }
 
   ::-webkit-scrollbar {
@@ -360,7 +378,7 @@
 <body>
 
 <div class="stage" id="stage">
-  <div class="widget-4x3" id="widget">
+  <div class="widget-frame" id="widget">
     <div class="top-bar">
       <div class="date-label" id="dateHeader">РАСПИСАНИЕ</div>
       <div class="top-actions">
@@ -369,33 +387,34 @@
       </div>
     </div>
 
-    <div class="grid-body">
-      <div class="left-pane">
-        <div class="hero-card" id="heroCard">
-          <div class="empty-msg">Нет данных о ближайшем событии</div>
-        </div>
+    <div class="content-stack">
+      <div class="hero-card" id="heroCard">
+        <div class="empty-msg">Нет данных о ближайшем событии</div>
+      </div>
 
-        <div class="important-box">
-          <div class="important-head">
-            <span>⭐ Важное на день</span>
-            <span id="importantDayLabel">Весь день</span>
-          </div>
-          <div class="important-list" id="importantList">
-            <div class="empty-msg" style="padding: 4px; font-size: 12px;">
-              На ближайшие дни важных событий на весь день нет
-            </div>
+      <div class="section-wrap">
+        <div class="section-label">Далее по расписанию</div>
+        <div class="upcoming-list" id="upcomingList"></div>
+      </div>
+
+      <div class="important-box">
+        <div class="important-head">
+          <span>⭐ Важное на день</span>
+          <span id="importantDayLabel">Весь день</span>
+        </div>
+        <div class="important-list" id="importantList">
+          <div class="empty-msg" style="padding: 4px; font-size: 11px;">
+            На ближайшие дни важных событий на весь день нет
           </div>
         </div>
       </div>
-
-      <div class="right-pane" id="upcomingList"></div>
     </div>
   </div>
 </div>
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_4x3_prev_scroll_v1';
+  const CACHE_KEY = 'uksp_schedule_fit_marks_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -411,25 +430,6 @@
       }
     }
   } catch (_) {}
-
-  function fitWidgetToViewport() {
-    const stage = document.getElementById('stage');
-    const widget = document.getElementById('widget');
-    if (!stage || !widget) return;
-
-    const availW = stage.clientWidth - 4;
-    const availH = stage.clientHeight - 4;
-    if (!availW || !availH) return;
-
-    const scale = Math.min(availW / 800, availH / 600, 1.5);
-    widget.style.transform = `scale(${scale})`;
-  }
-
-  function scheduleFit() {
-    fitWidgetToViewport();
-    requestAnimationFrame(fitWidgetToViewport);
-    setTimeout(fitWidgetToViewport, 120);
-  }
 
   function pickEmoji(title) {
     const t = String(title || '').toLowerCase();
@@ -561,7 +561,7 @@
     }
 
     labelEl.textContent = 'Весь день';
-    listEl.innerHTML = `<div class="empty-msg" style="padding: 4px; font-size: 12px;">На ближайшие дни важных событий на весь день нет</div>`;
+    listEl.innerHTML = `<div class="empty-msg" style="padding: 4px; font-size: 11px;">На ближайшие дни важных событий на весь день нет</div>`;
   }
 
   function renderWidget() {
@@ -597,7 +597,6 @@
         <div class="mini-card"><div class="mini-sub">Слот 3</div></div>
         <div class="mini-card"><div class="mini-sub">Слот 4</div></div>
       `;
-      scheduleFit();
       return;
     }
 
@@ -649,7 +648,6 @@
     });
 
     listEl.innerHTML = slots.join('');
-    scheduleFit();
   }
 
   function saveAndRender(payload) {
@@ -666,7 +664,7 @@
 
   function loadJsonp(url, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
-      const cb = '__cb4x3prev_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const cb = '__cbfitmarks_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const sep = url.includes('?') ? '&' : '?';
       const el = document.createElement('script');
       let finished = false;
@@ -737,11 +735,6 @@
     }
   }
 
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(fitWidgetToViewport).observe(document.getElementById('stage'));
-  }
-  window.addEventListener('resize', scheduleFit);
-  scheduleFit();
   loadSchedule();
   setInterval(renderWidget, 30 * 1000);
   setInterval(loadSchedule, 10 * 60 * 1000);
