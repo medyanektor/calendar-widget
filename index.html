@@ -11,8 +11,8 @@
     --glass-highlight: rgba(255, 255, 255, 0.36);
     --text-main: #f5f7fa;
     --text-sub: rgba(235, 240, 248, 0.74);
-    --radius-outer: 16px;
-    --radius-inner: 12px;
+    --radius-outer: 14px;
+    --radius-inner: 10px;
   }
 
   * {
@@ -34,49 +34,149 @@
   .liquid-widget {
     width: 100%;
     height: 100%;
-    padding: 18px;
+    padding: 14px;
     border-radius: var(--radius-outer);
     background: linear-gradient(
       135deg,
-      rgba(22, 34, 56, 0.66) 0%,
-      rgba(12, 18, 32, 0.62) 100%
+      rgba(22, 34, 56, 0.68) 0%,
+      rgba(12, 18, 32, 0.64) 100%
     );
     backdrop-filter: blur(26px) saturate(170%);
     -webkit-backdrop-filter: blur(26px) saturate(170%);
     border: 1px solid var(--glass-border);
     box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.38),
+      0 14px 30px rgba(0, 0, 0, 0.35),
       inset 0 1px 0 0 var(--glass-highlight);
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 14px;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 10px;
     align-items: start;
+    overflow-y: auto;
   }
 
-  @media (max-width: 640px) {
+  /* Компактный режим для телефона / сетки 4x3 */
+  @media (max-width: 640px), (max-height: 360px) {
     .liquid-widget {
       grid-template-columns: 1fr;
-      padding: 14px;
-      gap: 10px;
-      overflow-y: auto;
+      padding: 9px;
+      gap: 7px;
+      border-radius: 12px;
+    }
+
+    .left-col {
+      gap: 7px;
+    }
+
+    .hero-card {
+      padding: 10px 11px;
+      min-height: auto !important;
+      gap: 6px;
+    }
+
+    .hero-emoji {
+      font-size: 22px !important;
+    }
+
+    .status-pill {
+      font-size: 10px !important;
+      padding: 2px 7px !important;
+    }
+
+    .hero-body {
+      margin: 4px 0 !important;
+    }
+
+    .hero-time {
+      font-size: 16px !important;
+      margin-bottom: 2px !important;
+    }
+
+    .hero-title {
+      font-size: 13px !important;
+      line-height: 1.25 !important;
+    }
+
+    .hero-teacher {
+      margin-top: 3px !important;
+      font-size: 11px !important;
+    }
+
+    .hero-footer {
+      padding-top: 6px !important;
+      font-size: 10.5px !important;
+    }
+
+    .room-badge {
+      padding: 2px 6px !important;
+      font-size: 10.5px !important;
+    }
+
+    .important-box {
+      padding: 8px 10px !important;
+      gap: 5px !important;
+    }
+
+    .important-header {
+      font-size: 9.5px !important;
+    }
+
+    .important-item {
+      padding: 5px 8px !important;
+      font-size: 11px !important;
+    }
+
+    .upcoming-col {
+      gap: 6px !important;
+    }
+
+    #upcomingList {
+      gap: 6px !important;
+    }
+
+    .col-header {
+      font-size: 10.5px !important;
+    }
+
+    .mini-card {
+      padding: 7px 9px !important;
+      gap: 8px !important;
+    }
+
+    .mini-emoji {
+      width: 26px !important;
+      height: 26px !important;
+      font-size: 15px !important;
+      border-radius: 7px !important;
+    }
+
+    .mini-meta {
+      font-size: 9.5px !important;
+    }
+
+    .mini-title {
+      font-size: 11.5px !important;
+    }
+
+    .mini-sub {
+      font-size: 10.5px !important;
     }
   }
 
   .left-col {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   .hero-card {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--radius-inner);
-    padding: 18px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 210px;
+    min-height: 170px;
   }
 
   .hero-top {
@@ -90,9 +190,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 8px;
     background: rgba(96, 165, 250, 0.18);
     border: 1px solid rgba(96, 165, 250, 0.35);
@@ -106,37 +206,37 @@
   }
 
   .dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: currentColor;
   }
 
   .hero-emoji {
-    font-size: 34px;
+    font-size: 28px;
     line-height: 1;
   }
 
   .hero-body {
-    margin: 14px 0;
+    margin: 10px 0;
   }
 
   .hero-time {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .hero-title {
-    font-size: 15.5px;
+    font-size: 14.5px;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.3;
   }
 
   .hero-teacher {
-    margin-top: 6px;
-    font-size: 13px;
+    margin-top: 4px;
+    font-size: 12px;
     color: var(--text-sub);
   }
 
@@ -144,15 +244,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 10px;
+    padding-top: 8px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--text-sub);
   }
 
   .room-badge {
     background: rgba(255, 255, 255, 0.12);
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 6px;
     color: #fff;
     font-weight: 500;
@@ -162,17 +262,17 @@
     background: linear-gradient(155deg, rgba(251, 191, 36, 0.11), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(251, 191, 36, 0.25);
     border-radius: var(--radius-inner);
-    padding: 12px 14px;
+    padding: 10px 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .important-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -182,25 +282,25 @@
   .important-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
 
   .important-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 7px 10px;
-    border-radius: 9px;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.09);
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   .important-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
   }
 
@@ -214,10 +314,10 @@
 
   .allday-tag {
     flex-shrink: 0;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 6px;
+    padding: 2px 6px;
+    border-radius: 5px;
     background: rgba(251, 191, 36, 0.16);
     color: #fde68a;
     border: 1px solid rgba(251, 191, 36, 0.28);
@@ -226,17 +326,23 @@
   .upcoming-col {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  #upcomingList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .col-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--text-sub);
-    padding: 0 4px;
+    padding: 0 2px;
   }
 
   .refresh-btn {
@@ -244,8 +350,8 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: var(--text-main);
     border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 11px;
+    padding: 2px 7px;
+    font-size: 10.5px;
     cursor: pointer;
   }
 
@@ -257,17 +363,17 @@
     background: var(--glass-card);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--radius-inner);
-    padding: 10px 12px;
+    padding: 9px 11px;
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
   }
 
   .mini-emoji {
-    font-size: 22px;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    font-size: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
@@ -284,13 +390,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--text-sub);
     margin-bottom: 2px;
   }
 
   .mini-title {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
@@ -298,7 +404,7 @@
   }
 
   .mini-sub {
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--text-sub);
     white-space: nowrap;
     overflow: hidden;
@@ -306,11 +412,11 @@
   }
 
   .empty-state {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-sub);
     text-align: center;
-    padding: 20px 10px;
-    line-height: 1.5;
+    padding: 14px 8px;
+    line-height: 1.4;
   }
 </style>
 </head>
@@ -328,7 +434,7 @@
         <span id="importantDayLabel">Весь день</span>
       </div>
       <div class="important-list" id="importantList">
-        <div class="empty-state" style="padding: 8px 4px; font-size: 12px;">
+        <div class="empty-state" style="padding: 6px 4px; font-size: 11px;">
           На сегодня важных событий на весь день нет
         </div>
       </div>
@@ -340,7 +446,7 @@
       <span id="clockHeader">РАСПИСАНИЕ</span>
       <button class="refresh-btn" onclick="loadSchedule()">↻ Обновить</button>
     </div>
-    <div id="upcomingList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <div id="upcomingList"></div>
   </div>
 </div>
 
@@ -495,7 +601,7 @@
 
     dayLabelEl.textContent = 'Весь день';
     listEl.innerHTML = `
-      <div class="empty-state" style="padding: 8px 4px; font-size: 12px;">
+      <div class="empty-state" style="padding: 6px 4px; font-size: 11px;">
         На ближайшие дни важных событий на весь день нет
       </div>
     `;
