@@ -44,7 +44,6 @@
     overflow: hidden;
   }
 
-  /* Нижняя подложка растянута на всю высоту */
   .backdrop-layer {
     position: absolute;
     top: 0;
@@ -63,7 +62,6 @@
     pointer-events: none;
   }
 
-  /* Блоки пошире вширь и подтянуты примерно на половину вверх */
   .content-layer {
     position: relative;
     z-index: 1;
@@ -72,7 +70,6 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    overflow: hidden;
   }
 
   .top-bar {
@@ -81,6 +78,7 @@
     justify-content: space-between;
     gap: 6px;
     padding: 0 2px;
+    width: 100%;
   }
 
   .date-label {
@@ -125,8 +123,9 @@
 
   .grid-4x3 {
     display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 7px;
+    width: 100%;
     align-items: start;
   }
 
@@ -134,6 +133,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    width: 100%;
     min-width: 0;
   }
 
@@ -147,6 +147,7 @@
     justify-content: space-between;
     gap: 3px;
     height: 118px;
+    width: 100%;
     overflow: hidden;
   }
 
@@ -245,6 +246,7 @@
     display: flex;
     flex-direction: column;
     gap: 2.5px;
+    width: 100%;
     overflow: hidden;
   }
 
@@ -309,6 +311,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+    width: 100%;
     min-width: 0;
   }
 
@@ -321,6 +324,7 @@
     align-items: center;
     gap: 6px;
     height: 44px;
+    width: 100%;
     overflow: hidden;
   }
 
@@ -435,7 +439,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_4x3_top_wide_v1';
+  const CACHE_KEY = 'uksp_schedule_4x3_right_fix_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -477,7 +481,7 @@
   function parseTitle(rawTitle) {
     const clean = String(rawTitle || '')
       .replace(/^\d{2}:\d{2}[–-]\d{2}:\d{2}\s*\|\s*/, '')
-      .replace(/^[?важно]?\s*[:\-–—]?\s*/i, '')
+      .replace(/^\[?важно\]?\s*[:\-–—]?\s*/i, '')
       .trim();
     const parts = clean.split('—');
     if (parts.length >= 2) {
@@ -607,4 +611,171 @@
     } else if (fromCache) {
       chipEl.textContent = 'Кэш';
     } else {
-      chipEl.text
+      chipEl.textContent = `Обновлено ${fmtTime(now)}`;
+    }
+
+    renderImportant(eventsData, now);
+
+    const upcoming = eventsData
+      .map(ev => ({ ...ev, s: new Date(ev.start), e: new Date(ev.end) }))
+      .filter(ev => !isNaN(ev.s) && !isNaN(ev.e) && !isImportantAllDay(ev, ev.s, ev.e) && ev.e > now)
+      .sort((a, b) => a.s - b.s);
+
+    const heroEl = document.getElementById('heroCard');
+    const listEl = document.getElementById('upcomingList');
+
+    if (upcoming.length === 0) {
+      heroEl.innerHTML = errorMsg
+        ? `<div class="empty-msg">⚠️ ${errorMsg}<br>Нажми «Обновить».</div>`
+        : `<div class="empty-msg">🎉 Событий нет</div>`;
+      listEl.innerHTML = `
+        <div class="mini-card"><div class="mini-sub">Слот 2</div></div>
+        <div class="mini-card"><div class="mini-sub">Слот 3</div></div>
+        <div class="mini-card"><div class="mini-sub">Слот 4</div></div>
+      `;
+      return;
+    }
+
+    const main = upcoming[0];
+    const isLive = now >= main.s && now <= main.e;
+    const pMain = parseTitle(main.title);
+    const roomMain = extractLocation(main);
+    const statusText = isLive
+      ? `Идёт • ${fmtCountdown(main.e - now)}`
+      : `${fmtDay(main.s)} • ${fmtCountdown(main.s - now)}`;
+
+    heroEl.innerHTML = `
+      <div class="hero-top">
+        <div class="pill ${isLive ? 'live' : ''}">
+          <span class="dot"></span>
+          <span>${statusText}</span>
+        </div>
+        <div class="hero-emoji">${pickEmoji(pMain.subject)}</div>
+      </div>
+      <div>
+        <div class="hero-time">${fmtTime(main.s)} – ${fmtTime(main.e)}</div>
+        <div class="hero-title">${pMain.subject}</div>
+        ${pMain.teacher ? `<div class="hero-teacher">👤 ${pMain.teacher}</div>` : ''}
+      </div>
+      <div class="hero-footer">
+        <span>${fmtDay(main.s)}${fromCache ? ' • кэш' : ''}</span>
+        ${roomMain ? `<span class="room-badge">каб. ${roomMain}</span>` : '<span>—</span>'}
+      </div>
+    `;
+
+    const slots = [0, 1, 2].map(i => {
+      const ev = upcoming[i + 1];
+      if (!ev) {
+        return `<div class="mini-card"><div class="mini-sub">Свободно</div></div>`;
+      }
+      const p = parseTitle(ev.title);
+      const room = extractLocation(ev);
+      return `
+        <div class="mini-card">
+          <div class="mini-emoji">${pickEmoji(p.subject)}</div>
+          <div class="mini-info">
+            <div class="mini-meta">
+              <span>${fmtDay(ev.s)} • ${fmtTime(ev.s)}–${fmtTime(ev.e)}</span>
+              ${room ? `<span class="mini-room">каб. ${room}</span>` : ''}
+            </div>
+            <div class="mini-title">${p.subject}</div>
+            ${p.teacher ? `<div class="mini-sub">${p.teacher}</div>` : ''}
+          </div>
+        </div>
+      `;
+    });
+
+    listEl.innerHTML = slots.join('');
+  }
+
+  function saveAndRender(payload) {
+    const list = Array.isArray(payload) ? payload : (Array.isArray(payload && payload.events) ? payload.events : null);
+    if (!list) throw new Error('Неверный формат ответа');
+    eventsData = list;
+    fromCache = false;
+    errorMsg = '';
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(eventsData));
+    } catch (_) {}
+    renderWidget();
+  }
+
+  function loadJsonp(url, timeoutMs = 8000) {
+    return new Promise((resolve, reject) => {
+      const cb = '__cb4x3right_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const sep = url.includes('?') ? '&' : '?';
+      const el = document.createElement('script');
+      let finished = false;
+
+      const cleanup = () => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        try { delete window[cb]; } catch (_) { window[cb] = undefined; }
+      };
+
+      const timer = setTimeout(() => {
+        if (!finished) {
+          finished = true;
+          cleanup();
+          reject(new Error('Таймаут'));
+        }
+      }, timeoutMs);
+
+      window[cb] = (data) => {
+        if (!finished) {
+          finished = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        }
+      };
+
+      el.onerror = () => {
+        if (!finished) {
+          finished = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('Ошибка JSONP'));
+        }
+      };
+
+      el.src = `${url}${sep}callback=${encodeURIComponent(cb)}&_t=${Date.now()}`;
+      document.body.appendChild(el);
+    });
+  }
+
+  async function loadSchedule() {
+    document.getElementById('syncChip').textContent = 'Обновление...';
+    renderWidget();
+
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+
+    try {
+      const res = await fetch(API_URL, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      saveAndRender(json);
+    } catch (err) {
+      if (timer) clearTimeout(timer);
+      try {
+        const jsonpRes = await loadJsonp(API_URL, 8000);
+        saveAndRender(jsonpRes);
+        return;
+      } catch (_) {}
+
+      if (eventsData.length === 0) {
+        errorMsg = err && err.message ? err.message : 'Нет ответа от API';
+      } else {
+        fromCache = true;
+      }
+      renderWidget();
+    }
+  }
+
+  loadSchedule();
+  setInterval(renderWidget, 30 * 1000);
+  setInterval(loadSchedule, 10 * 60 * 1000);
+</script>
+</body>
+</html>
