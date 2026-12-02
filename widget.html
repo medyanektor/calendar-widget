@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Умный виджет расписания</title>
+<style>
+  :root {
+    --glass-card: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.22);
+    --glass-highlight: rgba(255, 255, 255, 0.36);
+    --text-main: #f5f7fa;
+    --text-sub: rgba(235, 240, 248, 0.74);
+    --radius-outer: 16px;
+    --radius-inner: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: var(--text-main);
+    font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  .liquid-widget {
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    border-radius: var(--radius-outer);
+    background: linear-gradient(
+      135deg,
+      rgba(22, 34, 56, 0.66) 0%,
+      rgba(12, 18, 32, 0.62) 100%
+    );
+    backdrop-filter: blur(26px) saturate(170%);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 0 var(--glass-highlight);
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  @media (max-width: 640px) {
+    .liquid-widget {
+      grid-template-columns: 1fr;
+      padding: 14px;
+      gap: 10px;
+      overflow-y: auto;
+    }
+  }
+
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-inner);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 210px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(96, 165, 250, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    color: #bfdbfe;
+  }
+
+  .status-pill.live {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .hero-emoji {
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  .hero-body {
+    margin: 14px 0;
+  }
+
+  .hero-time {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .hero-teacher {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  .hero-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .room-badge {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .important-box {
+    background: linear-gradient(155deg, rgba(251, 191, 36, 0.11), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .important-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #fde68a;
+  }
+
+  .important-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .important-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 12.5px;
+  }
+
+  .important-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .important-title {
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .allday-tag {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(251, 191, 36, 0.16);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+  }
+
+  .upcoming-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sub);
+    padding: 0 4px;
+  }
+
+  .refresh-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--text-main);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .refresh-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .mini-card {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-inner);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .mini-emoji {
+    font-size: 22px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mini-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mini-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-bottom: 2px;
+  }
+
+  .mini-title {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-sub {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .empty-state {
+    font-size: 13px;
+    color: var(--text-sub);
+    text-align: center;
+    padding: 20px 10px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="liquid-widget" id="widget">
+  <div class="left-col">
+    <div class="hero-card" id="heroCard">
+      <div class="empty-state">Загрузка расписания...</div>
+    </div>
+
+    <div class="important-box" id="importantBox">
+      <div class="important-header">
+        <span>⭐ Важное на день</span>
+        <span id="importantDayLabel">Весь день</span>
+      </div>
+      <div class="important-list" id="importantList">
+        <div class="empty-state" style="padding: 8px 4px; font-size: 12px;">
+          На сегодня важных событий на весь день нет
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="upcoming-col">
+    <div class="col-header">
+      <span id="clockHeader">РАСПИСАНИЕ</span>
+      <button class="refresh-btn" onclick="loadSchedule()">↻ Обновить</button>
+    </div>
+    <div id="upcomingList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
+  const CACHE_KEY = 'uksp_schedule_cache_v1';
+
+  let cachedEvents = [];
+  let isOfflineCache = false;
+
+  function pickEmoji(title) {
+    const t = title.toLowerCase();
+    if (t.includes('оплата жилья') || t.includes('жильё') || t.includes('жилье') || t.includes('аренд') || t.includes('общежит')) return '🏠';
+    if (t.includes('впн') || t.includes('vpn') || t.includes('интернет') || t.includes('подписк')) return '🛡️';
+    if (t.includes('важно') || t.includes('дедлайн') || t.includes('сдача') || t.includes('экзамен')) return '⭐';
+    if (t.includes('проектирование') || t.includes('архитектур') || t.includes('градостроитель')) return '🏛️';
+    if (t.includes('интерьер')) return '🛋️';
+    if (t.includes('рисунок') || t.includes('живопис') || t.includes('композиц') || t.includes('графика')) return '🎨';
+    if (t.includes('строитель') || t.includes('конструкц') || t.includes('монолит')) return '🏗️';
+    if (t.includes('геодез')) return '📐';
+    if (t.includes('физическая культура') || t.includes('физкульт')) return '🏃';
+    if (t.includes('иностранный') || t.includes('английск')) return '🌍';
+    if (t.includes('правов') || t.includes('закон') || t.includes('документ')) return '⚖️';
+    if (t.includes('менеджмент') || t.includes('экономик') || t.includes('финанс')) return '📊';
+    if (t.includes('практика')) return '🛠️';
+    if (t.includes('куратор') || t.includes('разговоры')) return '💬';
+    if (t.includes('студ') || t.includes('трек') || t.includes('бит') || t.includes('запис')) return '🎙️';
+    if (t.includes('смена') || t.includes('работ')) return '💼';
+    if (t.includes('день рождения') || t.includes('др')) return '🎂';
+    return '📌';
+  }
+
+  function parseEventTitle(rawTitle) {
+    let clean = rawTitle
+      .replace(/^\d{2}:\d{2}[–-]\d{2}:\d{2}\s*\|\s*/, '')
+      .replace(/^\[?важно\]?\s*[:\-–—]?\s*/i, '')
+      .trim();
+    const parts = clean.split('—');
+    if (parts.length >= 2) {
+      return { teacher: parts[0].trim(), subject: parts.slice(1).join('—').trim() };
+    }
+    return { teacher: '', subject: clean };
+  }
+
+  function isAllDayImportantEvent(ev, startObj, endObj) {
+    const titleLower = String(ev.title || '').toLowerCase();
+    const descLower = String(ev.description || '').toLowerCase();
+    const durationHours = (endObj - startObj) / 3600000;
+    const startsAtMidnight =
+      startObj.getHours() === 0 &&
+      startObj.getMinutes() === 0 &&
+      startObj.getSeconds() === 0;
+
+    return (
+      Boolean(ev.allDay) ||
+      Boolean(ev.important) ||
+      titleLower.includes('важно') ||
+      titleLower.includes('весь день') ||
+      descLower.includes('важно') ||
+      descLower.includes('весь день') ||
+      (startsAtMidnight && durationHours >= 23)
+    );
+  }
+
+  function isSameCalendarDay(a, b) {
+    return (
+      a.getFullYear() === b.getFullYear() &&
+      a.getMonth() === b.getMonth() &&
+      a.getDate() === b.getDate()
+    );
+  }
+
+  function formatTime(dateObj) {
+    return dateObj.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function formatDayLabel(dateObj) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const target = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const diffDays = Math.round((target - today) / 86400000);
+    if (diffDays === 0) return 'Сегодня';
+    if (diffDays === 1) return 'Завтра';
+    return dateObj.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
+  function formatCountdown(ms) {
+    const totalMin = Math.max(1, Math.round(ms / 60000));
+    if (totalMin < 60) return `${totalMin} мин`;
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    return m > 0 ? `${h} ч ${m} мин` : `${h} ч`;
+  }
+
+  function renderImportantEvents(allEvents, now) {
+    const listEl = document.getElementById('importantList');
+    const dayLabelEl = document.getElementById('importantDayLabel');
+
+    const importantEvents = allEvents
+      .map(ev => ({ ...ev, startObj: new Date(ev.start), endObj: new Date(ev.end) }))
+      .filter(ev => isAllDayImportantEvent(ev, ev.startObj, ev.endObj));
+
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayImportant = importantEvents.filter(ev => {
+      const startDay = new Date(ev.startObj.getFullYear(), ev.startObj.getMonth(), ev.startObj.getDate());
+      const endDay = new Date(ev.endObj.getFullYear(), ev.endObj.getMonth(), ev.endObj.getDate());
+      const effectiveEnd = endDay > startDay ? endDay : new Date(startDay.getTime() + 86400000);
+      return todayStart >= startDay && todayStart < effectiveEnd;
+    });
+
+    if (todayImportant.length > 0) {
+      dayLabelEl.textContent = 'Сегодня • Весь день';
+      listEl.innerHTML = todayImportant.map(ev => {
+        const parsed = parseEventTitle(ev.title);
+        const emoji = pickEmoji(ev.title + ' ' + parsed.subject);
+        return `
+          <div class="important-item">
+            <div class="important-left">
+              <span>${emoji}</span>
+              <span class="important-title">${parsed.subject}</span>
+            </div>
+            <span class="allday-tag">Весь день</span>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    const upcomingImportant = importantEvents
+      .filter(ev => ev.startObj > now)
+      .sort((a, b) => a.startObj - b.startObj);
+
+    if (upcomingImportant.length > 0) {
+      const nextEv = upcomingImportant[0];
+      const sameDayList = upcomingImportant.filter(ev => isSameCalendarDay(ev.startObj, nextEv.startObj));
+      dayLabelEl.textContent = `${formatDayLabel(nextEv.startObj)} • Весь день`;
+      listEl.innerHTML = sameDayList.map(ev => {
+        const parsed = parseEventTitle(ev.title);
+        const emoji = pickEmoji(ev.title + ' ' + parsed.subject);
+        return `
+          <div class="important-item">
+            <div class="important-left">
+              <span>${emoji}</span>
+              <span class="important-title">${parsed.subject}</span>
+            </div>
+            <span class="allday-tag">Весь день</span>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    dayLabelEl.textContent = 'Весь день';
+    listEl.innerHTML = `
+      <div class="empty-state" style="padding: 8px 4px; font-size: 12px;">
+        На ближайшие дни важных событий на весь день нет
+      </div>
+    `;
+  }
+
+  function renderWidget() {
+    const now = new Date();
+    document.getElementById('clockHeader').textContent =
+      now.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }).toUpperCase();
+
+    renderImportantEvents(cachedEvents, now);
+
+    const activeOrNext = cachedEvents
+      .map(ev => ({ ...ev, startObj: new Date(ev.start), endObj: new Date(ev.end) }))
+      .filter(ev => !isAllDayImportantEvent(ev, ev.startObj, ev.endObj) && ev.endObj > now)
+      .sort((a, b) => a.startObj - b.startObj);
+
+    const heroEl = document.getElementById('heroCard');
+    const listEl = document.getElementById('upcomingList');
+
+    if (activeOrNext.length === 0) {
+      heroEl.innerHTML = `<div class="empty-state">🎉 На ближайшие дни запланированных событий нет</div>`;
+      listEl.innerHTML = '';
+      return;
+    }
+
+    const mainEv = activeOrNext[0];
+    const isLive = now >= mainEv.startObj && now <= mainEv.endObj;
+    const parsedMain = parseEventTitle(mainEv.title);
+    const mainEmoji = pickEmoji(parsedMain.subject);
+
+    const statusText = isLive
+      ? `Идёт сейчас • до конца ${formatCountdown(mainEv.endObj - now)}`
+      : `${formatDayLabel(mainEv.startObj)} • через ${formatCountdown(mainEv.startObj - now)}`;
+
+    heroEl.innerHTML = `
+      <div class="hero-top">
+        <div class="status-pill ${isLive ? 'live' : ''}">
+          <span class="dot"></span>
+          <span>${statusText}</span>
+        </div>
+        <div class="hero-emoji">${mainEmoji}</div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-time">${formatTime(mainEv.startObj)} – ${formatTime(mainEv.endObj)}</div>
+        <div class="hero-title">${parsedMain.subject}</div>
+        ${parsedMain.teacher ? `<div class="hero-teacher">👤 ${parsedMain.teacher}</div>` : ''}
+      </div>
+      <div class="hero-footer">
+        <span>${formatDayLabel(mainEv.startObj)}${isOfflineCache ? ' • офлайн-кэш' : ''}</span>
+        ${mainEv.location ? `<span class="room-badge">📍 ${mainEv.location}</span>` : '<span></span>'}
+      </div>
+    `;
+
+    const nextThree = activeOrNext.slice(1, 4);
+    if (nextThree.length === 0) {
+      listEl.innerHTML = `<div class="mini-card"><div class="mini-sub">Больше событий на сегодня нет</div></div>`;
+      return;
+    }
+
+    listEl.innerHTML = nextThree.map(ev => {
+      const parsed = parseEventTitle(ev.title);
+      const emoji = pickEmoji(parsed.subject);
+      return `
+        <div class="mini-card">
+          <div class="mini-emoji">${emoji}</div>
+          <div class="mini-info">
+            <div class="mini-meta">
+              <span>${formatDayLabel(ev.startObj)} • ${formatTime(ev.startObj)}–${formatTime(ev.endObj)}</span>
+              ${ev.location ? `<span>${ev.location}</span>` : ''}
+            </div>
+            <div class="mini-title">${parsed.subject}</div>
+            ${parsed.teacher ? `<div class="mini-sub">${parsed.teacher}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function loadSchedule() {
+    if (!API_URL || API_URL.includes('ВСТАВЬ_СЮДА')) {
+      renderWidget();
+      return;
+    }
+
+    try {
+      const res = await fetch(API_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      cachedEvents = Array.isArray(data.events) ? data.events : [];
+      isOfflineCache = false;
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cachedEvents));
+      renderWidget();
+    } catch (err) {
+      const saved = localStorage.getItem(CACHE_KEY);
+      if (saved) {
+        cachedEvents = JSON.parse(saved);
+        isOfflineCache = true;
+      }
+      renderWidget();
+    }
+  }
+
+  loadSchedule();
+  setInterval(renderWidget, 30 * 1000);
+  setInterval(loadSchedule, 10 * 60 * 1000);
+</script>
+</body>
+</html>
