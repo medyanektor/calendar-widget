@@ -63,17 +63,17 @@
     pointer-events: none;
   }
 
-  /* Блоки с информацией растянуты примерно на 45% высоты экрана */
+  /* Блоки с информацией растянуты примерно на 70% высоты экрана */
   .content-layer {
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 45vh;
-    min-height: 220px;
-    padding: 9px 10px 8px;
+    height: 70vh;
+    min-height: 280px;
+    padding: 10px 10px 10px;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: 6px;
+    gap: 7px;
     overflow: hidden;
   }
 
@@ -87,7 +87,7 @@
   }
 
   .date-label {
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.4px;
     color: var(--text-sub);
@@ -129,7 +129,7 @@
   .grid-4x3 {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 7px;
+    gap: 8px;
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -139,7 +139,7 @@
   .left-col {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    gap: 6px;
+    gap: 7px;
     width: 100%;
     min-width: 0;
     min-height: 0;
@@ -150,7 +150,7 @@
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-inner);
-    padding: 8px 10px;
+    padding: 9px 11px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -171,9 +171,9 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 9px;
+    font-size: 9.5px;
     font-weight: 600;
-    padding: 1.5px 6px;
+    padding: 1.5px 7px;
     border-radius: 6px;
     background: rgba(96, 165, 250, 0.18);
     border: 1px solid rgba(96, 165, 250, 0.35);
@@ -196,21 +196,21 @@
   }
 
   .hero-emoji {
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1;
     flex-shrink: 0;
   }
 
   .hero-time {
-    font-size: 14.5px;
+    font-size: 16px;
     font-weight: 700;
     color: #ffffff;
-    line-height: 1.1;
+    line-height: 1.15;
     white-space: nowrap;
   }
 
   .hero-title {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.2;
     display: -webkit-box;
@@ -220,7 +220,7 @@
   }
 
   .hero-teacher {
-    font-size: 9.5px;
+    font-size: 10px;
     color: var(--text-sub);
     white-space: nowrap;
     overflow: hidden;
@@ -232,9 +232,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    padding-top: 3px;
+    padding-top: 4px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 9px;
+    font-size: 9.5px;
     color: var(--text-sub);
   }
 
@@ -252,10 +252,10 @@
     background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(251, 191, 36, 0.28);
     border-radius: var(--radius-inner);
-    padding: 5px 8px;
+    padding: 6px 8px;
     display: flex;
     flex-direction: column;
-    gap: 2.5px;
+    gap: 3px;
     width: 100%;
     overflow: hidden;
   }
@@ -265,7 +265,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 8px;
+    font-size: 8.5px;
     font-weight: 700;
     letter-spacing: 0.3px;
     text-transform: uppercase;
@@ -276,7 +276,7 @@
   .important-list {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 2.5px;
     overflow: hidden;
   }
 
@@ -285,11 +285,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 5px;
-    padding: 2px 6px;
+    padding: 3px 6px;
     border-radius: 5px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 9px;
+    font-size: 9.5px;
   }
 
   .important-left {
@@ -308,9 +308,9 @@
 
   .allday-tag {
     flex-shrink: 0;
-    font-size: 8px;
+    font-size: 8.5px;
     font-weight: 600;
-    padding: 0.5px 4px;
+    padding: 0.5px 5px;
     border-radius: 4px;
     background: rgba(251, 191, 36, 0.18);
     color: #fde68a;
@@ -320,7 +320,7 @@
   .right-col {
     display: grid;
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    gap: 6px;
     width: 100%;
     min-width: 0;
     min-height: 0;
@@ -331,7 +331,7 @@
     background: var(--glass-card);
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: var(--radius-inner);
-    padding: 5px 7px;
+    padding: 6px 8px;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -341,9 +341,9 @@
   }
 
   .mini-emoji {
-    font-size: 14px;
-    width: 24px;
-    height: 24px;
+    font-size: 15px;
+    width: 26px;
+    height: 26px;
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.08);
     display: flex;
@@ -363,7 +363,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 8.5px;
+    font-size: 9px;
     color: var(--text-sub);
     margin-bottom: 1px;
   }
@@ -381,20 +381,20 @@
     background: rgba(255, 255, 255, 0.14);
     padding: 0 5px;
     border-radius: 4px;
-    font-size: 8px;
+    font-size: 8.5px;
   }
 
   .mini-title {
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .mini-sub {
-    font-size: 8.5px;
+    font-size: 9px;
     color: var(--text-sub);
     line-height: 1.15;
     white-space: nowrap;
@@ -451,7 +451,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_4x3_45vh_v1';
+  const CACHE_KEY = 'uksp_schedule_4x3_70vh_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -714,7 +714,7 @@
 
   function loadJsonp(url, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
-      const cb = '__cb4x3_45vh_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const cb = '__cb4x3_70vh_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const sep = url.includes('?') ? '&' : '?';
       const el = document.createElement('script');
       let finished = false;
