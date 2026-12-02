@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<title>Расписание • 4×3</title>
+<title>Расписание</title>
 <style>
   :root {
-    --glass-bg: linear-gradient(135deg, rgba(22, 34, 56, 0.86) 0%, rgba(12, 18, 32, 0.82) 100%);
+    --glass-bg: linear-gradient(145deg, rgba(22, 34, 56, 0.86) 0%, rgba(12, 18, 32, 0.82) 100%);
     --glass-card: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.22);
     --glass-highlight: rgba(255, 255, 255, 0.35);
     --text-main: #f5f7fa;
     --text-sub: rgba(235, 240, 248, 0.74);
-    --radius-outer: 18px;
-    --radius-inner: 12px;
+    --radius-outer: 22px;
+    --radius-inner: 15px;
   }
 
   * {
@@ -33,20 +33,20 @@
     overflow: hidden;
   }
 
+  /* Прижимаем плашку вверх, чтобы верхняя часть всегда попадала в рамку */
   .stage {
     width: 100%;
     height: 100%;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
+    padding-top: 4px;
     overflow: hidden;
   }
 
-  /* Горизонтальный контейнер 4:3 (800x600) */
-  .widget-4x3 {
-    width: 800px;
-    height: 600px;
-    padding: 14px 16px;
+  .widget-frame {
+    width: 600px;
+    padding: 18px 20px 20px;
     border-radius: var(--radius-outer);
     background: var(--glass-bg);
     backdrop-filter: blur(26px) saturate(170%);
@@ -55,10 +55,10 @@
     box-shadow:
       0 18px 40px rgba(0, 0, 0, 0.38),
       inset 0 1px 0 0 var(--glass-highlight);
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 10px;
-    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transform-origin: top center;
     flex-shrink: 0;
   }
 
@@ -70,23 +70,23 @@
   }
 
   .date-label {
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     color: var(--text-sub);
   }
 
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
   }
 
   .status-chip {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-sub);
-    padding: 3px 8px;
-    border-radius: 7px;
+    padding: 4px 10px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
   }
@@ -95,9 +95,9 @@
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--text-main);
-    border-radius: 7px;
-    padding: 3px 9px;
-    font-size: 11px;
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -106,49 +106,31 @@
     background: rgba(255, 255, 255, 0.22);
   }
 
-  /* Строго 2 колонки рядом: слева герой + важное, справа 3 карточки */
-  .grid-body {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 12px;
-    min-height: 0;
-    height: 100%;
-  }
-
-  .left-pane {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: 10px;
-    min-height: 0;
-  }
-
   .hero-card {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-inner);
-    padding: 12px 14px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 6px;
-    min-height: 0;
+    gap: 12px;
   }
 
   .hero-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
   }
 
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 11px;
+    gap: 7px;
+    font-size: 12.5px;
     font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 7px;
+    padding: 5px 11px;
+    border-radius: 9px;
     background: rgba(96, 165, 250, 0.18);
     border: 1px solid rgba(96, 165, 250, 0.35);
     color: #bfdbfe;
@@ -161,34 +143,33 @@
   }
 
   .dot {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: currentColor;
   }
 
   .hero-emoji {
-    font-size: 26px;
+    font-size: 36px;
     line-height: 1;
   }
 
   .hero-time {
-    font-size: 23px;
+    font-size: 30px;
     font-weight: 700;
     color: #ffffff;
-    line-height: 1.15;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
 
   .hero-title {
-    font-size: 15.5px;
+    font-size: 19px;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.28;
   }
 
   .hero-teacher {
-    margin-top: 3px;
-    font-size: 12.5px;
+    margin-top: 6px;
+    font-size: 14px;
     color: var(--text-sub);
   }
 
@@ -196,107 +177,50 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 6px;
+    padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 11.5px;
+    font-size: 12.5px;
     color: var(--text-sub);
   }
 
   .room-badge {
     background: rgba(255, 255, 255, 0.14);
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 3px 10px;
+    border-radius: 7px;
     color: #fff;
     font-weight: 600;
   }
 
-  .important-box {
-    background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(255, 255, 255, 0.04));
-    border: 1px solid rgba(251, 191, 36, 0.28);
-    border-radius: var(--radius-inner);
-    padding: 9px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .important-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    color: #fde68a;
-  }
-
-  .important-list {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .important-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 5px 9px;
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .section-label {
     font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-sub);
+    padding: 0 2px;
   }
 
-  .important-left {
+  .upcoming-list {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .important-title {
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .allday-tag {
-    flex-shrink: 0;
-    font-size: 10px;
-    font-weight: 600;
-    padding: 1.5px 6px;
-    border-radius: 5px;
-    background: rgba(251, 191, 36, 0.18);
-    color: #fde68a;
-    border: 1px solid rgba(251, 191, 36, 0.3);
-  }
-
-  .right-pane {
-    display: grid;
-    grid-template-rows: repeat(3, 1fr);
-    gap: 8px;
-    min-height: 0;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .mini-card {
     background: var(--glass-card);
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: var(--radius-inner);
-    padding: 8px 12px;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 0;
+    gap: 14px;
   }
 
   .mini-emoji {
-    font-size: 20px;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    font-size: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
     background: rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
@@ -314,13 +238,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-sub);
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
 
   .mini-title {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
@@ -328,26 +252,90 @@
   }
 
   .mini-sub {
-    font-size: 11.5px;
+    font-size: 12.5px;
     color: var(--text-sub);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
+  .important-box {
+    background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: var(--radius-inner);
+    padding: 12px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .important-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #fde68a;
+  }
+
+  .important-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .important-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+  }
+
+  .important-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .important-title {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .allday-tag {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(251, 191, 36, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+
   .empty-msg {
-    font-size: 12.5px;
+    font-size: 14px;
     color: var(--text-sub);
     text-align: center;
-    padding: 6px;
-    line-height: 1.35;
+    padding: 10px;
+    line-height: 1.45;
   }
 </style>
 </head>
 <body>
 
 <div class="stage" id="stage">
-  <div class="widget-4x3" id="widget">
+  <div class="widget-frame" id="widget">
     <div class="top-bar">
       <div class="date-label" id="dateHeader">РАСПИСАНИЕ</div>
       <div class="top-actions">
@@ -356,33 +344,32 @@
       </div>
     </div>
 
-    <div class="grid-body">
-      <div class="left-pane">
-        <div class="hero-card" id="heroCard">
-          <div class="empty-msg">Нет данных о ближайшем событии</div>
-        </div>
+    <div class="hero-card" id="heroCard">
+      <div class="empty-msg">Нет данных о ближайшем событии</div>
+    </div>
 
-        <div class="important-box">
-          <div class="important-head">
-            <span>⭐ Важное на день</span>
-            <span id="importantDayLabel">Весь день</span>
-          </div>
-          <div class="important-list" id="importantList">
-            <div class="empty-msg" style="padding: 3px; font-size: 11.5px;">
-              На ближайшие дни важных событий на весь день нет
-            </div>
-          </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div class="section-label">Далее по расписанию</div>
+      <div class="upcoming-list" id="upcomingList"></div>
+    </div>
+
+    <div class="important-box">
+      <div class="important-head">
+        <span>⭐ Важное на день</span>
+        <span id="importantDayLabel">Весь день</span>
+      </div>
+      <div class="important-list" id="importantList">
+        <div class="empty-msg" style="padding: 6px 4px; font-size: 12.5px;">
+          На ближайшие дни важных событий на весь день нет
         </div>
       </div>
-
-      <div class="right-pane" id="upcomingList"></div>
     </div>
   </div>
 </div>
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_4x3_horiz_v1';
+  const CACHE_KEY = 'uksp_schedule_v7_top_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -404,11 +391,10 @@
     const widget = document.getElementById('widget');
     if (!stage || !widget) return;
 
-    const availW = stage.clientWidth - 4;
-    const availH = stage.clientHeight - 4;
-    if (!availW || !availH) return;
+    const availW = stage.clientWidth - 8;
+    if (!availW) return;
 
-    const scale = Math.min(availW / 800, availH / 600, 1.5);
+    const scale = Math.min(availW / 600, 1.35);
     widget.style.transform = `scale(${scale})`;
   }
 
@@ -416,7 +402,6 @@
     fitWidgetToViewport();
     requestAnimationFrame(fitWidgetToViewport);
     setTimeout(fitWidgetToViewport, 120);
-    setTimeout(fitWidgetToViewport, 400);
   }
 
   function pickEmoji(title) {
@@ -513,7 +498,7 @@
 
     if (todayImp.length > 0) {
       labelEl.textContent = 'Сегодня • Весь день';
-      listEl.innerHTML = todayImp.slice(0, 1).map(ev => {
+      listEl.innerHTML = todayImp.slice(0, 2).map(ev => {
         const p = parseTitle(ev.title);
         return `
           <div class="important-item">
@@ -531,22 +516,25 @@
     const futureImp = imp.filter(ev => ev.s > now).sort((a, b) => a.s - b.s);
     if (futureImp.length > 0) {
       const first = futureImp[0];
+      const same = futureImp.filter(ev => isSameDay(ev.s, first.s)).slice(0, 2);
       labelEl.textContent = `${fmtDay(first.s)} • Весь день`;
-      const p = parseTitle(first.title);
-      listEl.innerHTML = `
-        <div class="important-item">
-          <div class="important-left">
-            <span>${pickEmoji(first.title + ' ' + p.subject)}</span>
-            <span class="important-title">${p.subject}</span>
+      listEl.innerHTML = same.map(ev => {
+        const p = parseTitle(ev.title);
+        return `
+          <div class="important-item">
+            <div class="important-left">
+              <span>${pickEmoji(ev.title + ' ' + p.subject)}</span>
+              <span class="important-title">${p.subject}</span>
+            </div>
+            <span class="allday-tag">Весь день</span>
           </div>
-          <span class="allday-tag">Весь день</span>
-        </div>
-      `;
+        `;
+      }).join('');
       return;
     }
 
     labelEl.textContent = 'Весь день';
-    listEl.innerHTML = `<div class="empty-msg" style="padding: 3px; font-size: 11.5px;">На ближайшие дни важных событий на весь день нет</div>`;
+    listEl.innerHTML = `<div class="empty-msg" style="padding: 6px 4px; font-size: 12.5px;">На ближайшие дни важных событий на весь день нет</div>`;
   }
 
   function renderWidget() {
@@ -651,7 +639,7 @@
 
   function loadJsonp(url, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
-      const cb = '__cb4x3h_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const cb = '__cbv7top_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const sep = url.includes('?') ? '&' : '?';
       const el = document.createElement('script');
       let finished = false;
