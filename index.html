@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<title>Расписание</title>
+<title>Расписание • 4×3</title>
 <style>
   :root {
-    --glass-bg: linear-gradient(145deg, rgba(22, 34, 56, 0.90) 0%, rgba(12, 18, 32, 0.88) 100%);
+    --glass-bg: linear-gradient(145deg, rgba(22, 34, 56, 0.90) 0%, rgba(12, 18, 32, 0.86) 100%);
     --glass-card: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.22);
     --glass-highlight: rgba(255, 255, 255, 0.35);
     --text-main: #f5f7fa;
     --text-sub: rgba(235, 240, 248, 0.74);
-    --radius-outer: 20px;
+    --radius-outer: 18px;
     --radius-inner: 12px;
   }
 
@@ -36,45 +36,46 @@
     width: 100%;
     height: 100%;
     display: flex;
-    align-items: stretch;
+    align-items: flex-start;
     justify-content: center;
+    padding: 12px;
     overflow: hidden;
   }
 
-  /* Растягиваем виджет на всю высоту области, чтобы снизу не было белых полос */
-  .widget-frame {
-    width: 100%;
-    height: 100%;
-    padding: 14px 22px 16px;
+  /* Фиксированные пропорции 4:3, не растягивается на весь экран */
+  .box-4x3 {
+    width: 800px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 100%;
+    padding: 14px 18px;
     border-radius: var(--radius-outer);
     background: var(--glass-bg);
     backdrop-filter: blur(26px) saturate(170%);
     -webkit-backdrop-filter: blur(26px) saturate(170%);
     border: 1px solid var(--glass-border);
     box-shadow:
-      0 14px 32px rgba(0, 0, 0, 0.36),
+      0 16px 36px rgba(0, 0, 0, 0.38),
       inset 0 1px 0 0 var(--glass-highlight);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    overflow: hidden;
   }
 
-  /* Смещаем элементы верхней строки внутрь от скруглённых краёв */
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 0 4px;
+    gap: 10px;
+    padding: 0 2px;
     user-select: none;
-    flex-shrink: 0;
   }
 
   .date-label {
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.6px;
     color: var(--text-sub);
     white-space: nowrap;
   }
@@ -82,14 +83,13 @@
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
+    gap: 7px;
   }
 
   .status-chip {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-sub);
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -101,8 +101,8 @@
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--text-main);
     border-radius: 6px;
-    padding: 3px 8px;
-    font-size: 10px;
+    padding: 3px 9px;
+    font-size: 11px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -112,25 +112,33 @@
     background: rgba(255, 255, 255, 0.22);
   }
 
-  .content-stack {
-    flex: 1;
+  /* Внутри 4:3 — две колонки: слева герой + важное, справа 3 ближайших */
+  .grid-4x3 {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 12px;
     min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    height: 100%;
+  }
+
+  .left-col {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 0;
   }
 
   .hero-card {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-inner);
-    padding: 10px 13px;
+    padding: 12px 14px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    max-height: 36%;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
     overflow-y: auto;
-    flex-shrink: 0;
   }
 
   .hero-top {
@@ -143,10 +151,10 @@
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
+    gap: 6px;
+    font-size: 11px;
     font-weight: 600;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 7px;
     background: rgba(96, 165, 250, 0.18);
     border: 1px solid rgba(96, 165, 250, 0.35);
@@ -167,27 +175,27 @@
   }
 
   .hero-emoji {
-    font-size: 22px;
+    font-size: 26px;
     line-height: 1;
   }
 
   .hero-time {
-    font-size: 19px;
+    font-size: 23px;
     font-weight: 700;
     color: #ffffff;
     line-height: 1.15;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
 
   .hero-title {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1.25;
   }
 
   .hero-teacher {
-    margin-top: 2px;
-    font-size: 11.5px;
+    margin-top: 3px;
+    font-size: 12px;
     color: var(--text-sub);
   }
 
@@ -195,117 +203,37 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 5px;
+    padding-top: 6px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--text-sub);
   }
 
   .room-badge {
     background: rgba(255, 255, 255, 0.14);
-    padding: 1.5px 7px;
+    padding: 2px 8px;
     border-radius: 6px;
     color: #fff;
     font-weight: 600;
-  }
-
-  .section-wrap {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .section-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: var(--text-sub);
-    padding: 0 2px;
-    user-select: none;
-    flex-shrink: 0;
-  }
-
-  .upcoming-list {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    overflow-y: auto;
-    padding-right: 2px;
-  }
-
-  .mini-card {
-    background: var(--glass-card);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: var(--radius-inner);
-    padding: 7px 11px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .mini-emoji {
-    font-size: 17px;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .mini-info {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .mini-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 10px;
-    color: var(--text-sub);
-    margin-bottom: 1px;
-  }
-
-  .mini-title {
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .mini-sub {
-    font-size: 10.5px;
-    color: var(--text-sub);
-    line-height: 1.25;
   }
 
   .important-box {
     background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(251, 191, 36, 0.28);
     border-radius: var(--radius-inner);
-    padding: 8px 11px;
+    padding: 8px 12px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    max-height: 86px;
+    gap: 5px;
+    max-height: 110px;
     overflow-y: auto;
-    flex-shrink: 0;
   }
 
   .important-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -323,11 +251,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 4px 8px;
+    padding: 5px 9px;
     border-radius: 7px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   .important-left {
@@ -343,17 +271,75 @@
 
   .allday-tag {
     flex-shrink: 0;
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 600;
-    padding: 1px 6px;
+    padding: 1.5px 6px;
     border-radius: 5px;
     background: rgba(251, 191, 36, 0.18);
     color: #fde68a;
     border: 1px solid rgba(251, 191, 36, 0.3);
   }
 
+  .right-col {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .mini-card {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: var(--radius-inner);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .mini-emoji {
+    font-size: 19px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mini-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mini-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--text-sub);
+    margin-bottom: 2px;
+  }
+
+  .mini-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .mini-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    line-height: 1.25;
+  }
+
   .empty-msg {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-sub);
     text-align: center;
     padding: 6px;
@@ -377,8 +363,8 @@
 </head>
 <body>
 
-<div class="stage" id="stage">
-  <div class="widget-frame" id="widget">
+<div class="stage">
+  <div class="box-4x3">
     <div class="top-bar">
       <div class="date-label" id="dateHeader">РАСПИСАНИЕ</div>
       <div class="top-actions">
@@ -387,34 +373,33 @@
       </div>
     </div>
 
-    <div class="content-stack">
-      <div class="hero-card" id="heroCard">
-        <div class="empty-msg">Нет данных о ближайшем событии</div>
-      </div>
-
-      <div class="section-wrap">
-        <div class="section-label">Далее по расписанию</div>
-        <div class="upcoming-list" id="upcomingList"></div>
-      </div>
-
-      <div class="important-box">
-        <div class="important-head">
-          <span>⭐ Важное на день</span>
-          <span id="importantDayLabel">Весь день</span>
+    <div class="grid-4x3">
+      <div class="left-col">
+        <div class="hero-card" id="heroCard">
+          <div class="empty-msg">Нет данных о ближайшем событии</div>
         </div>
-        <div class="important-list" id="importantList">
-          <div class="empty-msg" style="padding: 4px; font-size: 11px;">
-            На ближайшие дни важных событий на весь день нет
+
+        <div class="important-box">
+          <div class="important-head">
+            <span>⭐ Важное на день</span>
+            <span id="importantDayLabel">Весь день</span>
+          </div>
+          <div class="important-list" id="importantList">
+            <div class="empty-msg" style="padding: 4px; font-size: 11px;">
+              На ближайшие дни важных событий на весь день нет
+            </div>
           </div>
         </div>
       </div>
+
+      <div class="right-col" id="upcomingList"></div>
     </div>
   </div>
 </div>
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_fit_marks_v1';
+  const CACHE_KEY = 'uksp_schedule_strict_4x3_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -664,7 +649,7 @@
 
   function loadJsonp(url, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
-      const cb = '__cbfitmarks_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const cb = '__cbstrict4x3_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const sep = url.includes('?') ? '&' : '?';
       const el = document.createElement('script');
       let finished = false;
