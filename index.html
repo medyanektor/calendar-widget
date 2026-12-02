@@ -43,14 +43,14 @@
     overflow: hidden;
   }
 
-  /* Тянем ещё чуть ниже, но не до самого низа страницы */
+  /* Тянем ещё ниже, чтобы убрать белую полосу снизу */
   .box-4x3 {
     width: 960px;
     max-width: 100%;
     aspect-ratio: 4 / 3;
-    max-height: calc(100vh + 22px);
+    max-height: calc(100vh + 42px);
     margin-top: -12px;
-    padding: 12px 16px 28px;
+    padding: 12px 16px 46px;
     border-radius: var(--radius-outer);
     background: var(--glass-bg);
     backdrop-filter: blur(26px) saturate(170%);
@@ -402,7 +402,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_4x3_step3_v1';
+  const CACHE_KEY = 'uksp_schedule_4x3_step4_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -652,7 +652,7 @@
 
   function loadJsonp(url, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
-      const cb = '__cb4x3step3_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const cb = '__cb4x3step4_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const sep = url.includes('?') ? '&' : '?';
       const el = document.createElement('script');
       let finished = false;
@@ -723,6 +723,12 @@
     }
   }
 
+  loadSchedule();
+  setInterval(renderWidget, 30 * 1000);
+  setInterval(loadSchedule, 10 * 60 * 1000);
+</script>
+</body>
+</html>
   loadSchedule();
   setInterval(renderWidget, 30 * 1000);
   setInterval(loadSchedule, 10 * 60 * 1000);
