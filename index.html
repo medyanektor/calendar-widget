@@ -7,21 +7,20 @@
 <title>Расписание</title>
 <style>
   :root {
-    --glass-bg: linear-gradient(145deg, rgba(22, 34, 56, 0.86) 0%, rgba(12, 18, 32, 0.82) 100%);
+    --glass-bg: linear-gradient(145deg, rgba(22, 34, 56, 0.88) 0%, rgba(12, 18, 32, 0.84) 100%);
     --glass-card: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.22);
     --glass-highlight: rgba(255, 255, 255, 0.35);
     --text-main: #f5f7fa;
     --text-sub: rgba(235, 240, 248, 0.74);
-    --radius-outer: 22px;
-    --radius-inner: 15px;
+    --radius-outer: 18px;
+    --radius-inner: 12px;
   }
 
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    user-select: none;
   }
 
   html, body {
@@ -39,24 +38,24 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 4px;
+    padding-top: 2px;
     overflow: hidden;
   }
 
   .widget-frame {
-    width: 600px;
-    padding: 18px 20px 20px;
+    width: 520px;
+    padding: 12px 14px 14px;
     border-radius: var(--radius-outer);
     background: var(--glass-bg);
     backdrop-filter: blur(26px) saturate(170%);
     -webkit-backdrop-filter: blur(26px) saturate(170%);
     border: 1px solid var(--glass-border);
     box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.38),
+      0 14px 32px rgba(0, 0, 0, 0.36),
       inset 0 1px 0 0 var(--glass-highlight);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 9px;
     transform-origin: top center;
     flex-shrink: 0;
   }
@@ -65,27 +64,28 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    user-select: none;
   }
 
   .date-label {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.5px;
     color: var(--text-sub);
   }
 
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .status-chip {
-    font-size: 12px;
+    font-size: 10.5px;
     color: var(--text-sub);
-    padding: 4px 10px;
-    border-radius: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
   }
@@ -94,9 +94,9 @@
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--text-main);
-    border-radius: 8px;
-    padding: 5px 11px;
-    font-size: 12px;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -109,27 +109,29 @@
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-inner);
-    padding: 18px 20px;
+    padding: 11px 13px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 7px;
+    max-height: 175px;
+    overflow-y: auto;
   }
 
   .hero-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
 
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
+    gap: 5px;
+    font-size: 11px;
     font-weight: 600;
-    padding: 5px 11px;
-    border-radius: 9px;
+    padding: 3px 9px;
+    border-radius: 7px;
     background: rgba(96, 165, 250, 0.18);
     border: 1px solid rgba(96, 165, 250, 0.35);
     color: #bfdbfe;
@@ -142,33 +144,34 @@
   }
 
   .dot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: currentColor;
   }
 
   .hero-emoji {
-    font-size: 36px;
+    font-size: 24px;
     line-height: 1;
   }
 
   .hero-time {
-    font-size: 30px;
+    font-size: 21px;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 4px;
+    line-height: 1.15;
+    margin-bottom: 2px;
   }
 
   .hero-title {
-    font-size: 19px;
+    font-size: 14.5px;
     font-weight: 600;
-    line-height: 1.28;
+    line-height: 1.25;
   }
 
   .hero-teacher {
-    margin-top: 6px;
-    font-size: 14px;
+    margin-top: 3px;
+    font-size: 12px;
     color: var(--text-sub);
   }
 
@@ -176,50 +179,55 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 10px;
+    padding-top: 6px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 12.5px;
+    font-size: 11px;
     color: var(--text-sub);
   }
 
   .room-badge {
     background: rgba(255, 255, 255, 0.14);
-    padding: 3px 10px;
-    border-radius: 7px;
+    padding: 2px 8px;
+    border-radius: 6px;
     color: #fff;
     font-weight: 600;
   }
 
   .section-label {
-    font-size: 11.5px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
     color: var(--text-sub);
     padding: 0 2px;
+    user-select: none;
   }
 
   .upcoming-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
+    max-height: 185px;
+    overflow-y: auto;
+    padding-right: 2px;
   }
 
   .mini-card {
     background: var(--glass-card);
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: var(--radius-inner);
-    padding: 12px 16px;
+    padding: 8px 11px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
+    flex-shrink: 0;
   }
 
   .mini-emoji {
-    font-size: 24px;
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
+    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
@@ -236,43 +244,41 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
+    gap: 6px;
+    font-size: 10.5px;
     color: var(--text-sub);
-    margin-bottom: 3px;
+    margin-bottom: 1px;
   }
 
   .mini-title {
-    font-size: 15px;
+    font-size: 12.5px;
     font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.25;
   }
 
   .mini-sub {
-    font-size: 12.5px;
+    font-size: 11px;
     color: var(--text-sub);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.25;
   }
 
   .important-box {
     background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(251, 191, 36, 0.28);
     border-radius: var(--radius-inner);
-    padding: 12px 15px;
+    padding: 8px 11px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
+    max-height: 92px;
+    overflow-y: auto;
   }
 
   .important-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11.5px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -282,52 +288,63 @@
   .important-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
   }
 
   .important-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 7px 11px;
-    border-radius: 9px;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 7px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 13px;
+    font-size: 11.5px;
   }
 
   .important-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
   }
 
   .important-title {
     font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .allday-tag {
     flex-shrink: 0;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 1.5px 6px;
+    border-radius: 5px;
     background: rgba(251, 191, 36, 0.18);
     color: #fde68a;
     border: 1px solid rgba(251, 191, 36, 0.3);
   }
 
   .empty-msg {
-    font-size: 14px;
+    font-size: 12px;
     color: var(--text-sub);
     text-align: center;
-    padding: 10px;
-    line-height: 1.45;
+    padding: 6px;
+    line-height: 1.35;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
   }
 </style>
 </head>
@@ -347,7 +364,7 @@
       <div class="empty-msg">Нет данных о ближайшем событии</div>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="display: flex; flex-direction: column; gap: 5px;">
       <div class="section-label">Далее по расписанию</div>
       <div class="upcoming-list" id="upcomingList"></div>
     </div>
@@ -358,7 +375,7 @@
         <span id="importantDayLabel">Весь день</span>
       </div>
       <div class="important-list" id="importantList">
-        <div class="empty-msg" style="padding: 6px 4px; font-size: 12.5px;">
+        <div class="empty-msg" style="padding: 4px; font-size: 11.5px;">
           На ближайшие дни важных событий на весь день нет
         </div>
       </div>
@@ -368,7 +385,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_v7_top_v2';
+  const CACHE_KEY = 'uksp_schedule_compact_scroll_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -391,13 +408,13 @@
     if (!stage || !widget) return;
 
     widget.style.transform = 'scale(1)';
-    const availW = stage.clientWidth - 8;
-    const availH = stage.clientHeight - 8;
+    const availW = stage.clientWidth - 6;
+    const availH = stage.clientHeight - 6;
     const natW = widget.offsetWidth;
     const natH = widget.offsetHeight;
     if (!availW || !availH || !natW || !natH) return;
 
-    const scale = Math.min(availW / natW, availH / natH, 1.35);
+    const scale = Math.min(availW / natW, availH / natH, 1.0);
     widget.style.transform = `scale(${scale})`;
   }
 
@@ -432,7 +449,7 @@
   function parseTitle(rawTitle) {
     const clean = String(rawTitle || '')
       .replace(/^\d{2}:\d{2}[–-]\d{2}:\d{2}\s*\|\s*/, '')
-      .replace(/^\[?важно\]?\s*[:\-–—]?\s*/i, '')
+      .replace(/^[?важно]?\s*[:\-–—]?\s*/i, '')
       .trim();
     const parts = clean.split('—');
     if (parts.length >= 2) {
@@ -441,286 +458,4 @@
     return { teacher: '', subject: clean || 'Событие' };
   }
 
-  function isImportantAllDay(ev, startObj, endObj) {
-    const titleL = String(ev.title || '').toLowerCase();
-    const descL = String(ev.description || '').toLowerCase();
-    const hours = (endObj - startObj) / 3600000;
-    const midnight = startObj.getHours() === 0 && startObj.getMinutes() === 0 && startObj.getSeconds() === 0;
-    return (
-      Boolean(ev.allDay) ||
-      Boolean(ev.important) ||
-      titleL.includes('важно') ||
-      titleL.includes('весь день') ||
-      descL.includes('важно') ||
-      descL.includes('весь день') ||
-      (midnight && hours >= 23)
-    );
-  }
-
-  function isSameDay(a, b) {
-    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-  }
-
-  function fmtTime(d) {
-    return d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-  }
-
-  function fmtDay(d) {
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const target = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    const diff = Math.round((target - today) / 86400000);
-    if (diff === 0) return 'Сегодня';
-    if (diff === 1) return 'Завтра';
-    return d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' });
-  }
-
-  function fmtCountdown(ms) {
-    const min = Math.max(1, Math.round(ms / 60000));
-    if (min < 60) return `${min} мин`;
-    const h = Math.floor(min / 60);
-    const m = min % 60;
-    return m > 0 ? `${h} ч ${m} мин` : `${h} ч`;
-  }
-
-  function renderImportant(all, now) {
-    const listEl = document.getElementById('importantList');
-    const labelEl = document.getElementById('importantDayLabel');
-
-    const imp = all
-      .map(ev => ({ ...ev, s: new Date(ev.start), e: new Date(ev.end) }))
-      .filter(ev => !isNaN(ev.s) && !isNaN(ev.e) && isImportantAllDay(ev, ev.s, ev.e));
-
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const todayImp = imp.filter(ev => {
-      const sd = new Date(ev.s.getFullYear(), ev.s.getMonth(), ev.s.getDate());
-      const ed = new Date(ev.e.getFullYear(), ev.e.getMonth(), ev.e.getDate());
-      const effEnd = ed > sd ? ed : new Date(sd.getTime() + 86400000);
-      return todayStart >= sd && todayStart < effEnd;
-    });
-
-    if (todayImp.length > 0) {
-      labelEl.textContent = 'Сегодня • Весь день';
-      listEl.innerHTML = todayImp.slice(0, 2).map(ev => {
-        const p = parseTitle(ev.title);
-        return `
-          <div class="important-item">
-            <div class="important-left">
-              <span>${pickEmoji(ev.title + ' ' + p.subject)}</span>
-              <span class="important-title">${p.subject}</span>
-            </div>
-            <span class="allday-tag">Весь день</span>
-          </div>
-        `;
-      }).join('');
-      return;
-    }
-
-    const futureImp = imp.filter(ev => ev.s > now).sort((a, b) => a.s - b.s);
-    if (futureImp.length > 0) {
-      const first = futureImp[0];
-      const same = futureImp.filter(ev => isSameDay(ev.s, first.s)).slice(0, 2);
-      labelEl.textContent = `${fmtDay(first.s)} • Весь день`;
-      listEl.innerHTML = same.map(ev => {
-        const p = parseTitle(ev.title);
-        return `
-          <div class="important-item">
-            <div class="important-left">
-              <span>${pickEmoji(ev.title + ' ' + p.subject)}</span>
-              <span class="important-title">${p.subject}</span>
-            </div>
-            <span class="allday-tag">Весь день</span>
-          </div>
-        `;
-      }).join('');
-      return;
-    }
-
-    labelEl.textContent = 'Весь день';
-    listEl.innerHTML = `<div class="empty-msg" style="padding: 6px 4px; font-size: 12.5px;">На ближайшие дни важных событий на весь день нет</div>`;
-  }
-
-  function renderWidget() {
-    const now = new Date();
-    document.getElementById('dateHeader').textContent =
-      now.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }).toUpperCase();
-
-    const chipEl = document.getElementById('syncChip');
-    if (errorMsg && eventsData.length === 0) {
-      chipEl.textContent = 'Ошибка сети';
-    } else if (fromCache) {
-      chipEl.textContent = 'Кэш';
-    } else {
-      chipEl.textContent = `Обновлено ${fmtTime(now)}`;
-    }
-
-    renderImportant(eventsData, now);
-
-    const upcoming = eventsData
-      .map(ev => ({ ...ev, s: new Date(ev.start), e: new Date(ev.end) }))
-      .filter(ev => !isNaN(ev.s) && !isNaN(ev.e) && !isImportantAllDay(ev, ev.s, ev.e) && ev.e > now)
-      .sort((a, b) => a.s - b.s);
-
-    const heroEl = document.getElementById('heroCard');
-    const listEl = document.getElementById('upcomingList');
-
-    if (upcoming.length === 0) {
-      heroEl.innerHTML = errorMsg
-        ? `<div class="empty-msg">⚠️ ${errorMsg}<br>Нажми «Обновить» или проверь ссылку Apps Script.</div>`
-        : `<div class="empty-msg">🎉 На ближайшие дни запланированных событий нет</div>`;
-      listEl.innerHTML = `
-        <div class="mini-card"><div class="mini-sub">Слот 2</div></div>
-        <div class="mini-card"><div class="mini-sub">Слот 3</div></div>
-        <div class="mini-card"><div class="mini-sub">Слот 4</div></div>
-      `;
-      scheduleFit();
-      return;
-    }
-
-    const main = upcoming[0];
-    const isLive = now >= main.s && now <= main.e;
-    const pMain = parseTitle(main.title);
-    const statusText = isLive
-      ? `Идёт сейчас • до конца ${fmtCountdown(main.e - now)}`
-      : `${fmtDay(main.s)} • через ${fmtCountdown(main.s - now)}`;
-
-    heroEl.innerHTML = `
-      <div class="hero-top">
-        <div class="pill ${isLive ? 'live' : ''}">
-          <span class="dot"></span>
-          <span>${statusText}</span>
-        </div>
-        <div class="hero-emoji">${pickEmoji(pMain.subject)}</div>
-      </div>
-      <div>
-        <div class="hero-time">${fmtTime(main.s)} – ${fmtTime(main.e)}</div>
-        <div class="hero-title">${pMain.subject}</div>
-        ${pMain.teacher ? `<div class="hero-teacher">👤 ${pMain.teacher}</div>` : ''}
-      </div>
-      <div class="hero-footer">
-        <span>${fmtDay(main.s)}${fromCache ? ' • офлайн-кэш' : ''}</span>
-        ${main.location ? `<span class="room-badge">📍 ${main.location}</span>` : '<span></span>'}
-      </div>
-    `;
-
-    const slots = [0, 1, 2].map(i => {
-      const ev = upcoming[i + 1];
-      if (!ev) {
-        return `<div class="mini-card"><div class="mini-sub">Свободное окно</div></div>`;
-      }
-      const p = parseTitle(ev.title);
-      return `
-        <div class="mini-card">
-          <div class="mini-emoji">${pickEmoji(p.subject)}</div>
-          <div class="mini-info">
-            <div class="mini-meta">
-              <span>${fmtDay(ev.s)} • ${fmtTime(ev.s)}–${fmtTime(ev.e)}</span>
-              ${ev.location ? `<span>${ev.location}</span>` : ''}
-            </div>
-            <div class="mini-title">${p.subject}</div>
-            ${p.teacher ? `<div class="mini-sub">${p.teacher}</div>` : ''}
-          </div>
-        </div>
-      `;
-    });
-
-    listEl.innerHTML = slots.join('');
-    scheduleFit();
-  }
-
-  function saveAndRender(payload) {
-    const list = Array.isArray(payload) ? payload : (Array.isArray(payload && payload.events) ? payload.events : null);
-    if (!list) throw new Error('Неверный формат ответа');
-    eventsData = list;
-    fromCache = false;
-    errorMsg = '';
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(eventsData));
-    } catch (_) {}
-    renderWidget();
-  }
-
-  function loadJsonp(url, timeoutMs = 8000) {
-    return new Promise((resolve, reject) => {
-      const cb = '__cbv7top2_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-      const sep = url.includes('?') ? '&' : '?';
-      const el = document.createElement('script');
-      let finished = false;
-
-      const cleanup = () => {
-        if (el.parentNode) el.parentNode.removeChild(el);
-        try { delete window[cb]; } catch (_) { window[cb] = undefined; }
-      };
-
-      const timer = setTimeout(() => {
-        if (!finished) {
-          finished = true;
-          cleanup();
-          reject(new Error('Таймаут'));
-        }
-      }, timeoutMs);
-
-      window[cb] = (data) => {
-        if (!finished) {
-          finished = true;
-          clearTimeout(timer);
-          cleanup();
-          resolve(data);
-        }
-      };
-
-      el.onerror = () => {
-        if (!finished) {
-          finished = true;
-          clearTimeout(timer);
-          cleanup();
-          reject(new Error('Ошибка JSONP'));
-        }
-      };
-
-      el.src = `${url}${sep}callback=${encodeURIComponent(cb)}&_t=${Date.now()}`;
-      document.body.appendChild(el);
-    });
-  }
-
-  async function loadSchedule() {
-    document.getElementById('syncChip').textContent = 'Обновление...';
-    renderWidget();
-
-    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
-
-    try {
-      const res = await fetch(API_URL, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
-      if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      saveAndRender(json);
-    } catch (err) {
-      if (timer) clearTimeout(timer);
-      try {
-        const jsonpRes = await loadJsonp(API_URL, 8000);
-        saveAndRender(jsonpRes);
-        return;
-      } catch (_) {}
-
-      if (eventsData.length === 0) {
-        errorMsg = err && err.message ? err.message : 'Нет ответа от API';
-      } else {
-        fromCache = true;
-      }
-      renderWidget();
-    }
-  }
-
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(fitWidgetToViewport).observe(document.getElementById('stage'));
-  }
-  window.addEventListener('resize', scheduleFit);
-  scheduleFit();
-  loadSchedule();
-  setInterval(renderWidget, 30 * 1000);
-  setInterval(loadSchedule, 10 * 60 * 1000);
-</script>
-</body>
-</html>
+  function isImportantAllDay
