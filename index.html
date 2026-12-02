@@ -67,7 +67,7 @@
     pointer-events: none;
   }
 
-  /* Слой с блоками: чуть влево, размеры самих блоков не меняем */
+  /* Слой с блоками: чуть влево, правая колонка немного уже */
   .content-layer {
     position: relative;
     z-index: 1;
@@ -130,7 +130,7 @@
 
   .grid-4x3 {
     display: grid;
-    grid-template-columns: 1.08fr 1fr;
+    grid-template-columns: 1.18fr 0.86fr;
     gap: 10px;
     align-items: start;
   }
@@ -413,7 +413,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzfM-eMDJ6o1eNdJZDelTyVv1n6jyj5o4k0SV43rZs0oEtOhYQTBeu2aagb7zjM5ZFF/exec';
-  const CACHE_KEY = 'uksp_schedule_4x3_left_backdrop_v1';
+  const CACHE_KEY = 'uksp_schedule_4x3_narrow_right_v1';
 
   let eventsData = [];
   let fromCache = false;
@@ -663,7 +663,7 @@
 
   function loadJsonp(url, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
-      const cb = '__cb4x3left_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const cb = '__cb4x3narrow_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const sep = url.includes('?') ? '&' : '?';
       const el = document.createElement('script');
       let finished = false;
