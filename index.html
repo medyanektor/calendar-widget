@@ -401,7 +401,237 @@
   function parseEventTitle(rawTitle) {
     let clean = rawTitle
       .replace(/^\d{2}:\d{2}[–-]\d{2}:\d{2}\s*\|\s*/, '')
-      .replace(/^[?важно]?\s*[:\-–—]?\s*/i, '')
+      .replace(/^\[?важно\]?\s*[:\-–—]?\s*/i, '')
       .trim();
     const parts = clean.split('—');
-    if (parts.length >=
+    if (parts.length >= 2) {
+      return { teacher: parts[0].trim(), subject: parts.slice(1).join('—').trim() };
+    }
+    return { teacher: '', subject: clean };
+  }
+
+  function isAllDayImportantEvent(ev, startObj, endObj) {
+    const titleLower = String(ev.title || '').toLowerCase();
+    const descLower = String(ev.description || '').toLowerCase();
+    const durationHours = (endObj - startObj) / 3600000;
+    const startsAtMidnight =
+      startObj.getHours() === 0 &&
+      startObj.getMinutes() === 0 &&
+      startObj.getSeconds() === 0;
+
+    return (
+      Boolean(ev.allDay) ||
+      Boolean(ev.important) ||
+      titleLower.includes('важно') ||
+      titleLower.includes('весь день') ||
+      descLower.includes('важно') ||
+      descLower.includes('весь день') ||
+      (startsAtMidnight && durationHours >= 23)
+    );
+  }
+
+  function isSameCalendarDay(a, b) {
+    return (
+      a.getFullYear() === b.getFullYear() &&
+      a.getMonth() === b.getMonth() &&
+      a.getDate() === b.getDate()
+    );
+  }
+
+  function formatTime(dateObj) {
+    return dateObj.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function formatDayLabel(dateObj) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const target = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const diffDays = Math.round((target - today) / 86400000);
+    if (diffDays === 0) return 'Сегодня';
+    if (diffDays === 1) return 'Завтра';
+    return dateObj.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
+  function formatCountdown(ms) {
+    const totalMin = Math.max(1, Math.round(ms / 60000));
+    if (totalMin < 60) return `${totalMin} мин`;
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    return m > 0 ? `${h} ч ${m} мин` : `${h} ч`;
+  }
+
+  function renderImportantEvents(allEvents, now) {
+    const listEl = document.getElementById('importantList');
+    const dayLabelEl = document.getElementById('importantDayLabel');
+
+    const importantEvents = allEvents
+      .map(ev => ({ ...ev, startObj: new Date(ev.start), endObj: new Date(ev.end) }))
+      .filter(ev => isAllDayImportantEvent(ev, ev.startObj, ev.endObj));
+
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayImportant = importantEvents.filter(ev => {
+      const startDay = new Date(ev.startObj.getFullYear(), ev.startObj.getMonth(), ev.startObj.getDate());
+      const endDay = new Date(ev.endObj.getFullYear(), ev.endObj.getMonth(), ev.endObj.getDate());
+      const effectiveEnd = endDay > startDay ? endDay : new Date(startDay.getTime() + 86400000);
+      return todayStart >= startDay && todayStart < effectiveEnd;
+    });
+
+    if (todayImportant.length > 0) {
+      dayLabelEl.textContent = 'Сегодня • Весь день';
+      listEl.innerHTML = todayImportant.map(ev => {
+        const parsed = parseEventTitle(ev.title);
+        const emoji = pickEmoji(ev.title + ' ' + parsed.subject);
+        return `
+          <div class="important-item">
+            <div class="important-left">
+              <span>${emoji}</span>
+              <span class="important-title">${parsed.subject}</span>
+            </div>
+            <span class="allday-tag">Весь день</span>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    const upcomingImportant = importantEvents
+      .filter(ev => ev.startObj > now)
+      .sort((a, b) => a.startObj - b.startObj);
+
+    if (upcomingImportant.length > 0) {
+      const nextEv = upcomingImportant[0];
+      const sameDayList = upcomingImportant.filter(ev => isSameCalendarDay(ev.startObj, nextEv.startObj));
+      dayLabelEl.textContent = `${formatDayLabel(nextEv.startObj)} • Весь день`;
+      listEl.innerHTML = sameDayList.map(ev => {
+        const parsed = parseEventTitle(ev.title);
+        const emoji = pickEmoji(ev.title + ' ' + parsed.subject);
+        return `
+          <div class="important-item">
+            <div class="important-left">
+              <span>${emoji}</span>
+              <span class="important-title">${parsed.subject}</span>
+            </div>
+            <span class="allday-tag">Весь день</span>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    dayLabelEl.textContent = 'Весь день';
+    listEl.innerHTML = `
+      <div class="empty-state" style="padding: 6px 4px; font-size: 12px;">
+        На ближайшие дни важных событий на весь день нет
+      </div>
+    `;
+  }
+
+  function renderWidget() {
+    const now = new Date();
+    document.getElementById('clockHeader').textContent =
+      now.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }).toUpperCase();
+
+    renderImportantEvents(cachedEvents, now);
+
+    const activeOrNext = cachedEvents
+      .map(ev => ({ ...ev, startObj: new Date(ev.start), endObj: new Date(ev.end) }))
+      .filter(ev => !isAllDayImportantEvent(ev, ev.startObj, ev.endObj) && ev.endObj > now)
+      .sort((a, b) => a.startObj - b.startObj);
+
+    const heroEl = document.getElementById('heroCard');
+    const listEl = document.getElementById('upcomingList');
+
+    if (activeOrNext.length === 0) {
+      heroEl.innerHTML = `<div class="empty-state">🎉 На ближайшие дни запланированных событий нет</div>`;
+      listEl.innerHTML = '';
+      fitWidgetToViewport();
+      return;
+    }
+
+    const mainEv = activeOrNext[0];
+    const isLive = now >= mainEv.startObj && now <= mainEv.endObj;
+    const parsedMain = parseEventTitle(mainEv.title);
+    const mainEmoji = pickEmoji(parsedMain.subject);
+
+    const statusText = isLive
+      ? `Идёт сейчас • до конца ${formatCountdown(mainEv.endObj - now)}`
+      : `${formatDayLabel(mainEv.startObj)} • через ${formatCountdown(mainEv.startObj - now)}`;
+
+    heroEl.innerHTML = `
+      <div class="hero-top">
+        <div class="status-pill ${isLive ? 'live' : ''}">
+          <span class="dot"></span>
+          <span>${statusText}</span>
+        </div>
+        <div class="hero-emoji">${mainEmoji}</div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-time">${formatTime(mainEv.startObj)} – ${formatTime(mainEv.endObj)}</div>
+        <div class="hero-title">${parsedMain.subject}</div>
+        ${parsedMain.teacher ? `<div class="hero-teacher">👤 ${parsedMain.teacher}</div>` : ''}
+      </div>
+      <div class="hero-footer">
+        <span>${formatDayLabel(mainEv.startObj)}${isOfflineCache ? ' • офлайн-кэш' : ''}</span>
+        ${mainEv.location ? `<span class="room-badge">📍 ${mainEv.location}</span>` : '<span></span>'}
+      </div>
+    `;
+
+    const nextThree = activeOrNext.slice(1, 4);
+    if (nextThree.length === 0) {
+      listEl.innerHTML = `<div class="mini-card"><div class="mini-sub">Больше событий на сегодня нет</div></div>`;
+      fitWidgetToViewport();
+      return;
+    }
+
+    listEl.innerHTML = nextThree.map(ev => {
+      const parsed = parseEventTitle(ev.title);
+      const emoji = pickEmoji(parsed.subject);
+      return `
+        <div class="mini-card">
+          <div class="mini-emoji">${emoji}</div>
+          <div class="mini-info">
+            <div class="mini-meta">
+              <span>${formatDayLabel(ev.startObj)} • ${formatTime(ev.startObj)}–${formatTime(ev.endObj)}</span>
+              ${ev.location ? `<span>${ev.location}</span>` : ''}
+            </div>
+            <div class="mini-title">${parsed.subject}</div>
+            ${parsed.teacher ? `<div class="mini-sub">${parsed.teacher}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    fitWidgetToViewport();
+  }
+
+  async function loadSchedule() {
+    if (!API_URL || API_URL.includes('ВСТАВЬ_СЮДА')) {
+      renderWidget();
+      return;
+    }
+
+    try {
+      const res = await fetch(API_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      cachedEvents = Array.isArray(data.events) ? data.events : [];
+      isOfflineCache = false;
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cachedEvents));
+      renderWidget();
+    } catch (err) {
+      const saved = localStorage.getItem(CACHE_KEY);
+      if (saved) {
+        cachedEvents = JSON.parse(saved);
+        isOfflineCache = true;
+      }
+      renderWidget();
+    }
+  }
+
+  window.addEventListener('resize', fitWidgetToViewport);
+  loadSchedule();
+  setInterval(renderWidget, 30 * 1000);
+  setInterval(loadSchedule, 10 * 60 * 1000);
+</script>
+</body>
+</html>
